@@ -4,6 +4,9 @@ using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.Pool;
 using UnityEngine.UIElements;
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Hertzole.UnityToolbox.Editor
 {
@@ -13,7 +16,10 @@ namespace Hertzole.UnityToolbox.Editor
     public abstract class ToolboxPropertyDrawer : PropertyDrawer, IDisposable
     {
         private bool isDisposed = false;
-        
+
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
         protected static readonly ObjectPool<GUIContent> guiContentPool =
             new ObjectPool<GUIContent>(static () => new GUIContent(), actionOnRelease: static content =>
             {
@@ -22,6 +28,9 @@ namespace Hertzole.UnityToolbox.Editor
                 content.tooltip = string.Empty;
             }, collectionCheck: false);
 
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
         private static readonly EventCallback<AttachToPanelEvent, VisualElement> checkPropertyFieldChildCallback = static (_, args) =>
         {
             if (args.parent is PropertyField)
@@ -84,7 +93,7 @@ namespace Hertzole.UnityToolbox.Editor
             {
                 return;
             }
-            
+
             Dispose(true);
             GC.SuppressFinalize(this);
 

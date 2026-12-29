@@ -9,6 +9,9 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Utilities;
 using UnityEngine.Pool;
 using UnityEngine.UIElements;
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Hertzole.UnityToolbox.Editor
 {
@@ -21,6 +24,9 @@ namespace Hertzole.UnityToolbox.Editor
         [NonSerialized]
         private SerializedProperty? inputProperty;
 
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
         private static readonly Func<string, string> formatCallback = FormatSelectedValueCallback;
 
         private PropertyValidState CurrentValidState
