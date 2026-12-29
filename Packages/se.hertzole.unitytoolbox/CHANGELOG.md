@@ -1,3 +1,49 @@
+# [1.19.0](https://github.com/Hertzole/unity-toolbox/compare/v1.18.5...v1.19.0) (2026-12-29)
+
+
+### Bug Fixes
+
+* clean up static warnings in QuitHelper ([eb4712a](https://github.com/Hertzole/unity-toolbox/commit/eb4712a1ef5ff8ba8cdc90100b7ac69935ab9fba))
+* compile issues without addressables ([c9f077a](https://github.com/Hertzole/unity-toolbox/commit/c9f077ab63f7f5b360fbcab66ff539f6033b8a74))
+* debug log ([28b8f50](https://github.com/Hertzole/unity-toolbox/commit/28b8f50ee9fbfb1ea698d155b88c6e2c208c9353))
+* InputManager trying to release invalid addressable handles ([412ac74](https://github.com/Hertzole/unity-toolbox/commit/412ac7424882bb9d7043e82f9a254cdaaea1d57c))
+* scriptable value match nullability warnings ([2f37e7a](https://github.com/Hertzole/unity-toolbox/commit/2f37e7a5f72c5a9f5304bdb2be282051fe98366b))
+* static cleanup warnings in editors ([b9f4fe7](https://github.com/Hertzole/unity-toolbox/commit/b9f4fe74c56aa8427a0117195f2e50e273cb69d3))
+* static cleanup warnings in MonoSingleton ([3f9d641](https://github.com/Hertzole/unity-toolbox/commit/3f9d641b59d8d397548a5eae346f475203ab0830))
+* static cleanup warnings in SceneHelper ([b57ea70](https://github.com/Hertzole/unity-toolbox/commit/b57ea70613a5b52662c4c54d366a3056dc2bab52))
+* static cleanup warnings in tests ([caa282e](https://github.com/Hertzole/unity-toolbox/commit/caa282e0b1f52663e33f8c33850070db542f7a8b))
+* static cleanup warnings on UiToolkitExtensions ([ae88c61](https://github.com/Hertzole/unity-toolbox/commit/ae88c61ef2be594da7bd21810ee50aa24e7a4283))
+* static warnings in WeightedRandom ([fe4bd75](https://github.com/Hertzole/unity-toolbox/commit/fe4bd753764c4821418f914abb4cc61304c4d486))
+* using obsolete method in MonoSingleton ([34be957](https://github.com/Hertzole/unity-toolbox/commit/34be9577ca7f8d2014e6f83864e4026d8ded5f90))
+
+
+### Features
+
+* (Un)RegisterValueChangeCallback extensions for PropertyField ([076213e](https://github.com/Hertzole/unity-toolbox/commit/076213ed8d8e74075f233d74112b6f534cdfbda3))
+* EqualsApproximately to common vector types ([43d409d](https://github.com/Hertzole/unity-toolbox/commit/43d409d8bcac9a03e706f3591e7f82ebf333aa05))
+* Floor, Ceil, Round and RoundToInt extensions for Vector2/3/4 ([ee319be](https://github.com/Hertzole/unity-toolbox/commit/ee319be19a0c2db09ebb2d6d088b8ee9e1aad616))
+* FloorToInt and CecilToInt extensions for Vector2/3 ([98cef6f](https://github.com/Hertzole/unity-toolbox/commit/98cef6ff68851187464e82babc35102b0f567681))
+* GameObject.HasLayer extension methods ([9ca2acb](https://github.com/Hertzole/unity-toolbox/commit/9ca2acba535da3eaaa3ea7ac945bb3ba9d4db99d))
+* GizmosExtra.DrawArrow(ToPoint) ([6546f01](https://github.com/Hertzole/unity-toolbox/commit/6546f01a17619c5b666bf1398b4177f2d616aac5))
+* GizmosScope, replacing GizmoColorScope ([c7c6263](https://github.com/Hertzole/unity-toolbox/commit/c7c6263be609fc2957dddd536ffac901b63372bb))
+* identifier can be created from char span and Utf8 byte spans ([e15cdca](https://github.com/Hertzole/unity-toolbox/commit/e15cdca3649fcd767a8f05f28c3b18448ef13ed6))
+* invert function to ScriptableValueMatch ([570b336](https://github.com/Hertzole/unity-toolbox/commit/570b3363ba121c4e17791cd444923607e2d5170a))
+* MatchGroup type ([4133efa](https://github.com/Hertzole/unity-toolbox/commit/4133efada6228ef2d63820f9c358d8a0e112e4aa))
+* MinMax types ([7052db4](https://github.com/Hertzole/unity-toolbox/commit/7052db4f754a4b93437e8fc33f8529aa15b6c69c))
+* MinMaxInt that replaces RandomInt ([11c7d26](https://github.com/Hertzole/unity-toolbox/commit/11c7d267f0213b492aaf4eda5fba97d8abbe6b68))
+* missing UnregisterValueChangedCallback extension method ([26530c0](https://github.com/Hertzole/unity-toolbox/commit/26530c0fea850d929cef5b47ef9d5944e6a81a50))
+* new chat manager ([9ab2ea6](https://github.com/Hertzole/unity-toolbox/commit/9ab2ea6ade4c84792b1efd5bb02eb516033b737a))
+* new WeightedRandom methods using Func to get weight ([0ac24e1](https://github.com/Hertzole/unity-toolbox/commit/0ac24e1dc3495942685d7d9e3849dcd70f0b2175))
+* QuitHelper supports new Unity lifecycle in 6.5+ ([58d667f](https://github.com/Hertzole/unity-toolbox/commit/58d667ff0ea80db37595db40e961716055583dae))
+* UI toolkit extensions: TryGetLabelElement, IsFocused, and ClampValue ([628be68](https://github.com/Hertzole/unity-toolbox/commit/628be68e2d18efd374714514d61a3ba002b16927))
+* WeightedRandom.GetRandomIndex ([662580a](https://github.com/Hertzole/unity-toolbox/commit/662580a00c3ded1ca405a97bd36e2c03946b2ccc))
+* WithX extensions to common Unity types ([0272008](https://github.com/Hertzole/unity-toolbox/commit/027200858f56e0f124f40444d8335b8592525598))
+
+
+### Performance Improvements
+
+* less allocations in ColorExtensions.ToHex ([151ec2f](https://github.com/Hertzole/unity-toolbox/commit/151ec2f751148085eada17253fa116ea7be4baee))
+
 ## [1.18.5](https://github.com/Hertzole/unity-toolbox/compare/v1.18.4...v1.18.5) (2026-06-25)
 
 
