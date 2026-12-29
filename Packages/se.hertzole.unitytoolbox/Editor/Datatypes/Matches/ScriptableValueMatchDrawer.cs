@@ -7,6 +7,9 @@ using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.Pool;
 using UnityEngine.UIElements;
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Hertzole.UnityToolbox.Editor
 {
@@ -14,6 +17,9 @@ namespace Hertzole.UnityToolbox.Editor
     public class ScriptableValueMatchDrawer : ToolboxPropertyDrawer
     {
         private static readonly float lineHeight = EditorGUIUtility.singleLineHeight + EditorGUIUtility.standardVerticalSpacing;
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
         private static readonly StringBuilder nameBuilder = new StringBuilder();
 
         private static readonly GUIContent invertLabel = new GUIContent("Invert", "If true, the value should NOT be the specified value to match.");

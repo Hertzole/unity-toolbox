@@ -3,18 +3,42 @@ using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine.Pool;
 using UnityEngine.UIElements;
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Hertzole.UnityToolbox.Editor
 {
     partial class MatchGroupEditor
     {
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
         private static readonly ObjectPool<HelpBox> errorBoxPool =
             new ObjectPool<HelpBox>(static () => new HelpBox(), actionOnRelease: static box => box.RemoveFromHierarchy());
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
         private static readonly Func<VisualElement> makeItem = MakeItem;
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
         private static readonly Action<VisualElement, int> bindItem = BindItem;
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
         private static readonly Action<VisualElement, int> unbindItem = UnbindItem;
 
         internal const string MATCHER_LIST_ITEM_USER_DATA = "matcherListItem";
+
+#if UNITY_6000_5_OR_NEWER
+        [OnCodeDeinitializing]
+        private static void OnCodeDeinitializing()
+        {
+            errorBoxPool.Clear();
+            errorBoxPool.Dispose();
+        }
+#endif
 
         /// <inheritdoc />
         protected override VisualElement CreateGUI(SerializedProperty property, string label)
