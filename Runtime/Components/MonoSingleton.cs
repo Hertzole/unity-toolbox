@@ -169,12 +169,13 @@ namespace Hertzole.UnityToolbox
         /// </summary>
         protected void OnDestroy()
         {
+            OnDestroyed();
+
             if (singletonInstance == this)
             {
                 singletonInstance = null;
+                IsSingletonInstance = false;
             }
-
-            OnDestroyed();
         }
 
         /// <summary>
