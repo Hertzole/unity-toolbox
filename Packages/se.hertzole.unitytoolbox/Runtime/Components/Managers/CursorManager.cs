@@ -45,7 +45,7 @@ namespace Hertzole.UnityToolbox
             ReleaseAssets();
 #endif
 
-            if (Instance == this)
+            if (IsSingletonInstance == this)
             {
                 if (lockCursor != null)
                 {
