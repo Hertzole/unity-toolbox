@@ -39,7 +39,7 @@ namespace Hertzole.UnityToolbox
             }
         }
 
-        private void OnDestroy()
+        protected override void OnDestroyed()
         {
 #if TOOLBOX_ADDRESSABLES
             ReleaseAssets();
