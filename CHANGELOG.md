@@ -1,3 +1,10 @@
+## [1.19.1](https://github.com/Hertzole/unity-toolbox/compare/v1.19.0...v1.19.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* MonoSingleton cleanup order ([27334d6](https://github.com/Hertzole/unity-toolbox/commit/27334d649af3511f20f9524ecbfeba8541f3f4ce))
+
 # [1.19.0](https://github.com/Hertzole/unity-toolbox/compare/v1.18.5...v1.19.0) (2026-12-29)
 
 
