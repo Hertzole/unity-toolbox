@@ -4,17 +4,26 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using UnityEngine.Pool;
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace Hertzole.UnityToolbox
 {
     public static partial class WeightedRandom
     {
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
         private static readonly Func<object?, int, (int, object?)> generateUnityRandom = (_, maxWeight) =>
         {
             int result = UnityEngine.Random.Range(0, maxWeight);
             return (result, null);
         };
 
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
         private static readonly Func<Random, int, (int, Random)> generateSystemRandom = (random, maxWeight) =>
         {
             int result = random.Next(0, maxWeight);

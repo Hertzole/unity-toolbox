@@ -1,4 +1,7 @@
 #if TOOLBOX_MATHEMATICS
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -9,6 +12,9 @@ namespace Hertzole.UnityToolbox
 {
     partial class WeightedRandom
     {
+#if UNITY_6000_5_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
         private static readonly Func<Random, int, (int, Random)> generateMathRandom = (random, maxWeight) =>
         {
             int result = random.NextInt(0, maxWeight);
